@@ -24,10 +24,10 @@ CREATE USER 'proftpd'@'172.31.24.22' IDENTIFIED BY 'ClaveBD_Segura1';
 GRANT SELECT, UPDATE ON ftpdb.ftpusers TO 'proftpd'@'172.31.24.22';
 FLUSH PRIVILEGES;
 
--- 4. Alta de usuarios (hash generado con: openssl passwd -1 'contraseña')
+-- 4. Alta de usuarios (hash generado con: openssl passwd -6 'contraseña')
 INSERT INTO ftpusers (userid, passwd, homedir) VALUES
- ('ana',  '$1$HASH_DE_ANA',  '/srv/ftp/ana'),
- ('luis', '$1$HASH_DE_LUIS', '/srv/ftp/luis');
+ ('ana',  '$6$HASH_DE_ANA',  '/srv/ftp/ana'),
+ ('luis', '$6$HASH_DE_LUIS', '/srv/ftp/luis');
 
 -- 5. Comprobaciones
 SELECT id, userid, homedir, enabled FROM ftpusers;
